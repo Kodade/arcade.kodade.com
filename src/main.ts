@@ -147,3 +147,9 @@ $('#clear').onclick = () => {
 // Refresh on browser Back, including returns from the back-forward cache.
 window.addEventListener('pageshow', showRecent)
 select('All games')
+
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/sw.js').catch(() => {
+    // Private browsing and restrictive storage policies can prevent offline use.
+  })
+}

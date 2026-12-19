@@ -6,7 +6,7 @@
 
 A visitor should be able to find a game, tell whether it runs in a browser or on a desktop and reach the right destination without guessing which builds exist.
 
-Start with **cabinet floor**. Follow the approved [Game Room design](../DESIGN.md) and [interactive reference](../assets/brand/lobby.html). Render eleven accessible illustrated cabinets from the catalog. Show browser, desktop and development labels and restore focus after closing details. Keep a readable fallback if artwork fails. Collect a reproducible walkthrough before adding content.
+The implemented **cabinet floor** is the starting point. Follow the approved [Game Room design](../DESIGN.md) and [interactive reference](../assets/brand/lobby.html). Render eleven accessible illustrated cabinets from the catalog. Show browser, desktop and development labels and restore focus after closing details. Keep a readable fallback if artwork fails. Collect a reproducible walkthrough before adding content.
 
 ## Delivery order
 
@@ -16,7 +16,7 @@ Start with **cabinet floor**. Follow the approved [Game Room design](../DESIGN.m
 | M1 ✓ | Cabinet floor | M0 | Render eleven accessible illustrated cabinets from the catalog. Show browser, desktop and development labels and restore focus after closing details. |
 | M2 ✓ | Play and download | M1 | Support verified web and platform-specific release links. Test unavailable builds, broken artwork and a return to the lobby. |
 | M3 ✓ | Local arcade | M2 | Remember recent games on this device and link to game-local scores. Verify storage-disabled operation and clearing local history. |
-| M4 | Opening night | M3 | Check mobile and desktop navigation, reduced motion, offline catalog fallback and asset budgets. Document deployment separately. |
+| M4 ✓ | Opening night | M3 | Check mobile and desktop navigation, reduced motion, offline catalog fallback and asset budgets. Document deployment separately. |
 
 Use one issue and PR per catalog milestone. Parallelize independent work inside a milestone after agreeing on shared data and ownership. Update the checklist and README as features ship.
 

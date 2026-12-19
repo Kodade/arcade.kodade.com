@@ -1,6 +1,8 @@
 # Ködade Arcade · orchestrator handoff
 
-Open this repository as its own project in T3 Code. Select Astra 6.3 in a fresh thread and paste the prompt below.
+M1–M4 are implemented. See [verification](QA.md) and [hosting](DEPLOYMENT.md) before any launch decision. Deployment and releases still need approval.
+
+## Original scaffold handoff (historical)
 
 ```text
 Orchestrate Ködade Arcade in Kodade/arcade.kodade.com. Work only in this checkout.

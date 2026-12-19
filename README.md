@@ -6,7 +6,7 @@ Browse eleven independent games, find playable web builds and discover desktop r
 
 **Static catalog** · TypeScript · Vite · Static HTML · [MIT](LICENSE)
 
-> **Development status — M3**
+> **Development status — M4**
 > The cabinet floor is ready. Four games run in the browser. Mud County has three desktop builds. Rebound Reactor offers a self-hosted ZIP that requires a local web server. Five cabinets link only to source.
 
 A visitor should be able to find a game, tell whether it runs in a browser or on a desktop and reach the right destination without guessing which builds exist.
@@ -50,15 +50,15 @@ This is the approved design reference for [M1](https://github.com/Kodade/arcade.
 - [x] **M1** · Cabinet floor
 - [x] **M2** · Play and download
 - [x] **M3** · Local arcade
-- **M4** · Opening night
+- [x] **M4** · Opening night
 
-See the [build plan](docs/PLAN.md) for dependencies, the [issue tracker](https://github.com/Kodade/arcade.kodade.com/issues) for active work and the [orchestrator handoff](docs/HANDOFF.md) to start development.
+See the [build plan](docs/PLAN.md) for dependencies, the [issue tracker](https://github.com/Kodade/arcade.kodade.com/issues) for active work and the [orchestrator handoff](docs/HANDOFF.md) for project context.
 
 ## Technical direction
 
 Keep one typed catalog keyed by stable repository slug. Store only verified destinations. Subdomains have separate browser storage. Link to each game for its scores unless it supplies an explicit local export. No accounts, scraping or shared backend.
 
-Planned browser home — `arcade.kodade.com`. Serve a static build and cache the catalog for offline browsing. Keep preferences and records on the player's device. No accounts, telemetry or backend. Bundle runtime resources locally.
+Planned browser home — `arcade.kodade.com`. The production build caches the catalog for offline browsing after the first successful online visit. External destinations require connectivity. See [verification](docs/QA.md) and [deployment notes](docs/DEPLOYMENT.md). Keep preferences and records on the player's device. No accounts, telemetry or backend. Bundle runtime resources locally.
 
 ## Contributing and license
 

@@ -88,4 +88,33 @@ test('production lobby', { timeout: 60000 }, async t => {
   await phone.tap('[data-slug=eight-second-echo]')
   await phone.tap('#builds a')
   await phone.waitForURL('https://echo.kodade.com/')
+
+  const offline = await browser.newPage({ reducedMotion: 'reduce', hasTouch: true })
+  offline.setDefaultTimeout(5000)
+  await offline.goto(url)
+  await offline.evaluate(() => navigator.serviceWorker.ready.then(() => true))
+  await offline.context().setOffline(true)
+  await offline.reload()
+  assert.equal(await offline.locator('.cabinet').count(), 11)
+  assert.ok(await offline.locator('img').evaluateAll(images => images.every(i => i.naturalWidth)))
+  for (const width of [320, 375, 420, 665, 666, 815, 816, 1120, 1121, 1440]) {
+    await offline.setViewportSize({ width, height: 600 })
+    assert.ok(await offline.evaluate(() => document.documentElement.scrollWidth <= innerWidth), String(width))
+    const columns = await offline.locator('#games').evaluate(el =>
+      getComputedStyle(el).gridTemplateColumns.split(' ').length)
+    assert.equal(columns, width > 1120 ? 4 : width >= 816 ? 3 : 2)
+  }
+  await offline.keyboard.press('Tab')
+  await offline.focus('.cabinet')
+  const motion = await offline.locator('.cabinet').first().evaluate(el =>
+    [getComputedStyle(el).transform, getComputedStyle(el).transitionDuration])
+  assert.deepEqual(motion, ['none', '0s'])
+  await offline.setViewportSize({ width: 667, height: 375 })
+  await offline.tap('[data-filter=Desktop]')
+  await offline.tap('[data-slug=mud-county]')
+  assert.equal(await offline.locator('#builds a').count(), 3)
+  await offline.locator('#repo').scrollIntoViewIfNeeded()
+  assert.ok(await offline.locator('#close').evaluate(el => el.getBoundingClientRect().top >= 0))
+  await offline.tap('#close')
+  assert.ok(await offline.evaluate(() => document.activeElement.dataset.slug === 'mud-county'))
 })

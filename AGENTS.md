@@ -8,6 +8,7 @@ Use Node.js 24 LTS and npm. Open the local URL printed by Vite.
 
 ```sh
 npm ci
+npx playwright install chromium --only-shell
 npm run dev
 # In another terminal
 scripts/accept.sh

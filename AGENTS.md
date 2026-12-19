@@ -17,6 +17,8 @@ scripts/accept.sh
 
 ## Architecture
 
+Follow the approved [Game Room design](DESIGN.md). Preview `/assets/brand/lobby.html` on the Vite dev server. Keep the typed catalog as the source of truth when bringing the design into the production page.
+
 `index.html` hosts the page. `src/main.ts` owns rendering. Keep rules in `src/catalog/` with no DOM dependency. Use `tests/` for repeatable input traces.
 
 Keep one typed catalog keyed by stable repository slug. Store only verified destinations. Subdomains have separate browser storage. Link to each game for its scores unless it supplies an explicit local export. No accounts, scraping or shared backend.

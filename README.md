@@ -6,8 +6,8 @@ Browse eleven independent games, find playable web builds and discover desktop r
 
 **Static catalog** · TypeScript · Vite · Static HTML · [MIT](LICENSE)
 
-> **Development status — M0**
-> The catalog and automated checks are ready. The features below describe upcoming milestones. There is no published build yet.
+> **Development status — M1**
+> The cabinet floor is ready. All eleven games currently link to source.
 
 A visitor should be able to find a game, tell whether it runs in a browser or on a desktop and reach the right destination without guessing which builds exist.
 
@@ -23,12 +23,13 @@ Let each game keep its own identity inside a consistent cabinet. Keep the entire
 
 **Inputs** — Use Tab, Enter and Escape alongside pointer and touch. Preserve focus and scroll position on return.
 
-## Run the scaffold
+## Run the arcade
 
 Use Node.js 24 LTS and npm. Open the local URL printed by Vite. From the repository root run
 
 ```sh
 npm ci
+npx playwright install chromium --only-shell
 npm run dev
 # In another terminal
 scripts/accept.sh
@@ -40,13 +41,13 @@ scripts/accept.sh
 
 With the dev server running, open `/assets/brand/lobby.html` on the URL printed by Vite. Browse all eleven cabinets, filter by platform or try **Surprise me**. Open a game and press Escape to return to the same spot.
 
-This is the approved design reference for [M1](https://github.com/Kodade/arcade.kodade.com/issues/1). The root page and production build still show the M0 directory. All eleven games link to source until their builds are verified.
+This is the approved design reference for [M1](https://github.com/Kodade/arcade.kodade.com/issues/1). The production page uses the same artwork and catalog. All eleven games link to source until their builds are verified.
 
 [Design guide](DESIGN.md) · [Full floor](assets/brand/lobby-full.webp) · [Phone layout](assets/brand/lobby-mobile.webp) · [Game details](assets/brand/lobby-modal.webp) · [Sharing image](public/kodade-arcade-social.png)
 
 ## Roadmap
 
-- **M1** · Cabinet floor
+- [x] **M1** · Cabinet floor
 - **M2** · Play and download
 - **M3** · Local arcade
 - **M4** · Opening night

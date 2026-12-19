@@ -19,14 +19,38 @@
     <meta property="og:image:alt" content="Ködade Arcade lettering beside a row of woodgrain cabinets under amber lights." />
     <meta name="twitter:card" content="summary_large_image" />
   </head>
-  <body>
-    <main>
-      <small>Catalog preview / M0</small>
-      <h1>Ködade Arcade</h1>
-      <p>Browse eleven independent games, find playable web builds and discover desktop releases.</p>
-      <p>In development · Links open the source repositories.</p>
-      <ul id="catalog"></ul>
-    </main>
-    <script type="module" src="/src/main.ts"></script>
-  </body>
+<body>
+  <a class="skip" href="#floor">Skip to games</a>
+  <header>
+    <img class="room" src="/game-room.webp" width="1983" height="793" fetchpriority="high" alt="">
+    <div class="wrap">
+      <h1><img src="/wordmark.svg" width="650" height="322" alt="Ködade Arcade"></h1>
+    </div>
+  </header>
+  <main id="floor" class="wrap" tabindex="-1">
+    <h2 class="sr">Game cabinets</h2>
+    <div class="controls">
+      <div id="filters" role="group" aria-label="Target platform"></div>
+      <button id="pick" type="button" aria-label="Surprise me" title="Choose a random game from this selection" aria-haspopup="dialog"><span>Surprise me</span></button>
+    </div>
+    <p id="count" class="sr" role="status"></p>
+    <ul id="games"></ul>
+  </main>
+  <footer class="wrap">
+    <img src="/icons/mark.svg" width="38" height="38" alt="">
+    <span>Ködade Arcade</span>
+    <a href="https://github.com/Kodade/arcade.kodade.com">View on GitHub</a>
+  </footer>
+  <dialog aria-labelledby="title" aria-describedby="hook">
+    <button type="button" id="close" aria-label="Close game details" autofocus></button>
+    <div id="poster"></div>
+    <div class="details">
+      <div class="meta"></div>
+      <h2 id="title"></h2>
+      <p id="hook"></p>
+      <a id="repo">View on GitHub</a>
+    </div>
+  </dialog>
+  <script type="module" src="/src/main.ts"></script>
+</body>
 </html>

@@ -1,19 +1,5 @@
 import { games, source } from '../../src/catalog/games.ts'
 
-// Preview-only presentation notes. Titles, platforms and destinations come from the catalog.
-const notes = {
-  'rebound-reactor': 'Smash reactor bricks, dodge boss lasers and upgrade your paddle between chambers.',
-  'orbital-salvage': 'Thread a towline through a drone field and bring your haul home in one piece.',
-  'redlight-racing': 'Stage at the line, time the launch and chase a perfect run down the drag strip.',
-  'mud-county': 'Winch stranded trucks out of the Florida swamp without bogging down your own rig.',
-  'friday-night-clay': 'Race a dirt modified under the lights. Follow the fast line as the clay changes lap by lap.',
-  'neon-heist': 'Steal the cartridge, reroute security doors and shake the drones before the maze shifts.',
-  'bankshot-bandit': 'Three shots per table. Bank around brass posts and set off barrels on a tour of frontier saloons.',
-  'runaway-rails': 'Route opposing freight trains through a single siding. Watch the last car clear the switch.',
-  'eight-second-echo': 'Record eight seconds of movement. Let an echo hold the plate while you race for the gate.',
-  'dead-frequency': 'Take a sub into a sunken freighter. One ping might find the recorder and give away your position.',
-  'gulf-rescue': 'Hold a helicopter steady in the crosswind and lower a rescue basket to a stranded family.'
-}
 const $ = s => document.querySelector(s)
 const dialog = $('dialog')
 const asset = file => '/' + file
@@ -53,7 +39,7 @@ function openGame(game, button) {
   $('#poster').replaceChildren(photo(game, 'webp'))
   $('dialog .meta').innerHTML = metadata(game)
   $('#title').textContent = game.title
-  $('#hook').textContent = notes[game.slug]
+  $('#hook').textContent = game.hook
   $('#repo').href = source(game)
   dialog.showModal()
   dialog.scrollTop = 0

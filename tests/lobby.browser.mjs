@@ -1,0 +1,66 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { chromium } from 'playwright'
+import { preview } from 'vite'
+import { games, source } from '../src/catalog/games.ts'
+
+test('production lobby', { timeout: 60000 }, async t => {
+  const server = await preview({ preview: { host: '127.0.0.1', port: 0 } })
+  t.after(() => server.close())
+  const browser = await chromium.launch()
+  t.after(() => browser.close())
+  const url = server.resolvedUrls.local[0]
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } })
+  page.setDefaultTimeout(4000)
+  await page.goto(url)
+  const focused = selector => page.evaluate(s => document.activeElement.matches(s), selector)
+  const press = key => page.keyboard.press(key)
+  for (const selector of ['.skip', '[data-filter="All games"]', '[data-filter=Browser]', '[data-filter=Desktop]', '#pick']) {
+    await press('Tab')
+    assert.ok(await focused(selector), selector)
+  }
+  assert.equal(await page.locator('.cabinet').count(), games.length)
+  assert.ok(await page.locator('img').evaluateAll(images => images.every(i => i.naturalWidth > 0)))
+  for (const game of games) {
+    await press('Tab')
+    const selector = '[data-slug="' + game.slug + '"]'
+    assert.ok(await focused(selector))
+    const scroll = await page.evaluate(() => scrollY)
+    await press('Enter')
+    assert.ok(await focused('#close'))
+    assert.equal(await page.textContent('#title'), game.title)
+    assert.equal(await page.textContent('#hook'), game.hook)
+    assert.equal(await page.getAttribute('#repo', 'href'), source(game))
+    assert.equal(await page.locator('dialog a').count(), 1)
+    await press('Escape')
+    assert.ok(await focused(selector))
+    assert.equal(await page.evaluate(() => scrollY), scroll)
+  }
+  for (const target of ['Desktop', 'Browser']) {
+    await page.click('[data-filter=' + target + ']')
+    const selection = games.filter(g => g.target === target)
+    assert.equal(await page.locator('.cabinet').count(), selection.length)
+    let last
+    for (let i = 0; i < 3; i++) {
+      await page.click('#pick')
+      const title = await page.textContent('#title')
+      assert.ok(selection.some(g => g.title === title))
+      assert.notEqual(title, last)
+      last = title
+      await page.click('#close')
+      assert.ok(await focused('#pick'))
+    }
+  }
+  const phone = await browser.newPage({ viewport: { width: 320, height: 568 }, hasTouch: true })
+  phone.setDefaultTimeout(4000)
+  await phone.route('**/cabinets/rebound-reactor.*', route => route.abort())
+  await phone.goto(url)
+  assert.equal(await phone.locator('.sign').first().textContent(), games[0].title)
+  assert.equal(await phone.textContent('.screen.missing'), games[0].title)
+  await phone.tap('.screen.missing')
+  await phone.waitForSelector('#poster.missing')
+  assert.ok(await phone.evaluate(() => document.documentElement.scrollWidth <= innerWidth &&
+    document.querySelector('dialog').scrollWidth <= document.querySelector('dialog').clientWidth))
+  await phone.touchscreen.tap(3, 3)
+  await phone.waitForSelector('dialog', { state: 'hidden' })
+})

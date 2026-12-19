@@ -1,6 +1,6 @@
 # Ködade Arcade
 
-Browse eleven independent games, find playable web builds and discover desktop releases. M0 is the runnable scaffold. Start with [the handoff](docs/HANDOFF.md) and verify the [milestone plan](docs/PLAN.md) against current issues and source.
+Browse eleven independent games, find playable web builds and discover desktop releases. The root page serves the Game Room. Start with [the handoff](docs/HANDOFF.md) and verify the [milestone plan](docs/PLAN.md) against current issues and source.
 
 ## Local workflow
 

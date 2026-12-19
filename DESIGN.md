@@ -6,7 +6,7 @@
 
 ## Walk the floor
 
-Run `npm ci` and `npm run dev` in the project root. Open `/assets/brand/lobby.html` on the printed local URL. This [design study](assets/brand/lobby.html) imports the [typed catalog](src/catalog/games.ts). The root page remains the M0 directory. The [build plan](docs/PLAN.md) defines the production milestones.
+Run `npm ci` and `npm run dev` in the project root. Open `/assets/brand/lobby.html` on the printed local URL. This [design study](assets/brand/lobby.html) imports the [typed catalog](src/catalog/games.ts). The root page serves the production lobby. The [build plan](docs/PLAN.md) defines the production milestones.
 
 [Full floor](assets/brand/lobby-full.webp) · [Phone](assets/brand/lobby-mobile.webp) · [Cabinet details](assets/brand/lobby-modal.webp)
 

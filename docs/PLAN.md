@@ -6,7 +6,7 @@
 
 A visitor should be able to find a game, tell whether it runs in a browser or on a desktop and reach the right destination without guessing which builds exist.
 
-Start with **cabinet floor**. Render eleven accessible illustrated cabinets from the catalog. Show browser, desktop and development labels and restore focus after closing details. Use text and placeholders until cabinet artwork is approved. Collect a reproducible walkthrough before adding content.
+Start with **cabinet floor**. Follow the approved [Game Room design](../DESIGN.md) and [interactive reference](../assets/brand/lobby.html). Render eleven accessible illustrated cabinets from the catalog. Show browser, desktop and development labels and restore focus after closing details. Keep a readable fallback if artwork fails. Collect a reproducible walkthrough before adding content.
 
 ## Delivery order
 

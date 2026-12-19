@@ -1,3 +1,5 @@
+![Ködade Arcade · Five woodgrain cabinets under amber lights](assets/brand/repo-header.png)
+
 # Ködade Arcade
 
 Browse eleven independent games, find playable web builds and discover desktop releases.
@@ -34,9 +36,13 @@ scripts/accept.sh
 
 `npm test` runs Node tests, `npm run lint` checks types and `npm run build` writes static files to `dist/`. Use `npm run preview` to inspect that build.
 
-## First cabinet view
+## Game Room preview
 
-Render eleven accessible illustrated cabinets from the catalog. Show browser, desktop and development labels and restore focus after closing details.
+With the dev server running, open `/assets/brand/lobby.html` on the URL printed by Vite. Browse all eleven cabinets, filter by platform or try **Surprise me**. Open a game and press Escape to return to the same spot.
+
+This is the approved design reference for [M1](https://github.com/Kodade/arcade.kodade.com/issues/1). The root page and production build still show the M0 directory. All eleven games link to source until their builds are verified.
+
+[Design guide](DESIGN.md) · [Full floor](assets/brand/lobby-full.webp) · [Phone layout](assets/brand/lobby-mobile.webp) · [Game details](assets/brand/lobby-modal.webp) · [Sharing image](public/kodade-arcade-social.png)
 
 ## Roadmap
 

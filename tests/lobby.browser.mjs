@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
 import { preview } from 'vite'
-import { games, source } from '../src/catalog/games.ts'
+import { games, source, actions } from '../src/catalog/games.ts'
 
 test('production lobby', { timeout: 60000 }, async t => {
   const server = await preview({ preview: { host: '127.0.0.1', port: 0 } })
@@ -31,7 +31,8 @@ test('production lobby', { timeout: 60000 }, async t => {
     assert.equal(await page.textContent('#title'), game.title)
     assert.equal(await page.textContent('#hook'), game.hook)
     assert.equal(await page.getAttribute('#repo', 'href'), source(game))
-    assert.equal(await page.locator('dialog a').count(), 1)
+    assert.deepEqual(await page.locator('#builds a').evaluateAll(links =>
+      links.map(a => ({ label: a.textContent, href: a.href }))), actions(game))
     await press('Escape')
     assert.ok(await focused(selector))
     assert.equal(await page.evaluate(() => scrollY), scroll)
@@ -51,6 +52,13 @@ test('production lobby', { timeout: 60000 }, async t => {
       assert.ok(await focused('#pick'))
     }
   }
+  // Exercise browser Back without sending test traffic to a real game.
+  await page.route('https://heist.kodade.com/', route => route.fulfill({ body: 'Game' }))
+  await page.click('[data-slug=neon-heist]')
+  await page.click('#builds a')
+  await page.waitForURL('https://heist.kodade.com/')
+  await page.goBack()
+  await page.waitForSelector('.cabinet')
   const phone = await browser.newPage({ viewport: { width: 320, height: 568 }, hasTouch: true })
   phone.setDefaultTimeout(4000)
   await phone.route('**/cabinets/rebound-reactor.*', route => route.abort())

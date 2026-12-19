@@ -9,3 +9,11 @@ Run `scripts/accept.sh` after the setup in README, then `npm run preview`. Use t
 ## Evidence
 
 On December 19, 2026, Node 24 and Playwright Chromium passed these production checks at 1440 × 900 and with touch emulation at 320 × 568. Visual inspection at 390 × 844 showed two columns, stacked captions and a single row of controls. Physical touch devices and screen reader speech remain unverified.
+
+## Build verification · December 19, 2026
+
+Chromium loaded the game interfaces at heist, bankshot, echo and rails under kodade.com (HTTPS 200, matching titles and canvases). Local DNS failed, so the browser used a temporary resolver override to the public DNS address with normal TLS verification. No system settings changed. Recheck these sites before editing the links.
+
+GitHub release metadata and HTTP HEAD confirmed the three Mud County v0.1.0 platform archives and Rebound Reactor v0.6.0 web ZIP. The latter needs a local server. We did not install or play through these archives. Other games had no verified destinations.
+
+Open each cabinet and compare the actions with the catalog. Follow Play and use Back. The automated return test uses a simulated game response. Source remains available even without a build.

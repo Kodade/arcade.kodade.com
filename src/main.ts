@@ -1,4 +1,4 @@
-import { games, source, type Entry } from './catalog/games.ts'
+import { games, source, actions, availability, type Entry } from './catalog/games.ts'
 
 import './style.css'
 
@@ -30,7 +30,7 @@ function photo(game: Entry, type: 'svg' | 'webp') {
 }
 
 function metadata(game: Entry) {
-  return '<span>' + icon(group(game)) + game.target + '</span><span class="status">In development</span>'
+  return '<span>' + icon(group(game)) + game.target + '</span><span class="status">' + availability(game) + '</span>'
 }
 
 function openGame(game: Entry, button: HTMLElement) {
@@ -43,6 +43,14 @@ function openGame(game: Entry, button: HTMLElement) {
   $('#title').textContent = game.title
   $('#hook').textContent = game.hook
   $<HTMLAnchorElement>('#repo').href = source(game)
+  const links = actions(game).map(action => {
+    const link = document.createElement('a')
+    link.href = action.href
+    link.textContent = action.label
+    link.insertAdjacentHTML('beforeend', icon('external'))
+    return link
+  })
+  $('#builds').replaceChildren(...links)
   dialog.showModal()
   $('#close').focus({ preventScroll: true })
   dialog.scrollTop = 0
@@ -55,7 +63,7 @@ function cabinet(game: Entry) {
   button.className = 'cabinet'
   button.dataset.slug = game.slug
   button.setAttribute('aria-haspopup', 'dialog')
-  button.setAttribute('aria-label', game.title + ', ' + game.target + ', in development. View details')
+  button.setAttribute('aria-label', game.title + ', ' + game.target + ', ' + availability(game) + '. View details')
   button.innerHTML = '<span class="sign"></span><span class="screen"></span>' +
     '<span class="deck" aria-hidden="true"><i class="stick"></i><i class="speaker"></i><i class="keys"></i></span>' +
     '<span class="meta">' + metadata(game) + '</span>'
@@ -72,7 +80,7 @@ function select(filter: string) {
     b.setAttribute('aria-pressed', String(b.dataset.filter === filter))
   }
   $('#games').replaceChildren(...shown.map(cabinet))
-  $('#count').textContent = shown.length + ' games, ' + filter + '. All in development.'
+  $('#count').textContent = shown.length + ' games, ' + filter + '.'
 }
 
 for (const [name, symbol] of [['All games','all'],['Browser','browser'],['Desktop','desktop']]) {

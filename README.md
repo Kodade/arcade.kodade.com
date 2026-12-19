@@ -6,8 +6,8 @@ Browse eleven independent games, find playable web builds and discover desktop r
 
 **Static catalog** · TypeScript · Vite · Static HTML · [MIT](LICENSE)
 
-> **Development status — M1**
-> The cabinet floor is ready. All eleven games currently link to source.
+> **Development status — M2**
+> The cabinet floor is ready. Four games run in the browser. Mud County has three desktop builds. Rebound Reactor offers a self-hosted ZIP that requires a local web server. Five cabinets link only to source.
 
 A visitor should be able to find a game, tell whether it runs in a browser or on a desktop and reach the right destination without guessing which builds exist.
 
@@ -41,14 +41,14 @@ scripts/accept.sh
 
 With the dev server running, open `/assets/brand/lobby.html` on the URL printed by Vite. Browse all eleven cabinets, filter by platform or try **Surprise me**. Open a game and press Escape to return to the same spot.
 
-This is the approved design reference for [M1](https://github.com/Kodade/arcade.kodade.com/issues/1). The production page uses the same artwork and catalog. All eleven games link to source until their builds are verified.
+This is the approved design reference for [M1](https://github.com/Kodade/arcade.kodade.com/issues/1). The production page uses the same artwork and catalog. The study shows the original source-only state. Visit the root page for current availability.
 
 [Design guide](DESIGN.md) · [Full floor](assets/brand/lobby-full.webp) · [Phone layout](assets/brand/lobby-mobile.webp) · [Game details](assets/brand/lobby-modal.webp) · [Sharing image](public/kodade-arcade-social.png)
 
 ## Roadmap
 
 - [x] **M1** · Cabinet floor
-- **M2** · Play and download
+- [x] **M2** · Play and download
 - **M3** · Local arcade
 - **M4** · Opening night
 

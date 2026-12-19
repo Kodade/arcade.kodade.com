@@ -17,3 +17,9 @@ Chromium loaded the game interfaces at heist, bankshot, echo and rails under kod
 GitHub release metadata and HTTP HEAD confirmed the three Mud County v0.1.0 platform archives and Rebound Reactor v0.6.0 web ZIP. The latter needs a local server. We did not install or play through these archives. Other games had no verified destinations.
 
 Open each cabinet and compare the actions with the catalog. Follow Play and use Back. The automated return test uses a simulated game response. Source remains available even without a build.
+
+## Local history
+
+Follow a Play link, use Back, reload, reopen the recent title and clear history. Repeat with storage blocked. Chromium passed navigation with storage disabled and verified persistence and clearing with storage enabled. Node tests cover corrupt and older data, deduplication and the four-game limit.
+
+The games have no verified score deep links. Play opens the game that owns those records. The lobby never reads other origins or assumes that a download was played.

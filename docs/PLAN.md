@@ -15,7 +15,7 @@ Start with **cabinet floor**. Follow the approved [Game Room design](../DESIGN.m
 | M0 | Scaffold and acceptance checks | — | Run scripts/accept.sh and open the starter preview from a clean checkout. |
 | M1 ✓ | Cabinet floor | M0 | Render eleven accessible illustrated cabinets from the catalog. Show browser, desktop and development labels and restore focus after closing details. |
 | M2 ✓ | Play and download | M1 | Support verified web and platform-specific release links. Test unavailable builds, broken artwork and a return to the lobby. |
-| M3 | Local arcade | M2 | Remember recent games on this device and link to game-local scores. Verify storage-disabled operation and clearing local history. |
+| M3 ✓ | Local arcade | M2 | Remember recent games on this device and link to game-local scores. Verify storage-disabled operation and clearing local history. |
 | M4 | Opening night | M3 | Check mobile and desktop navigation, reduced motion, offline catalog fallback and asset budgets. Document deployment separately. |
 
 Use one issue and PR per catalog milestone. Parallelize independent work inside a milestone after agreeing on shared data and ownership. Update the checklist and README as features ship.

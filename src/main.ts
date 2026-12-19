@@ -1,5 +1,6 @@
 import { games, source, actions, availability, type Entry } from './catalog/games.ts'
 
+import { recentGames, remember, clearRecent } from './catalog/history.ts'
 import './style.css'
 
 const $ = <T extends HTMLElement = HTMLElement>(selector: string) => document.querySelector<T>(selector)!
@@ -43,9 +44,22 @@ function openGame(game: Entry, button: HTMLElement) {
   $('#title').textContent = game.title
   $('#hook').textContent = game.hook
   $<HTMLAnchorElement>('#repo').href = source(game)
+  $('#records').textContent = game.play
+    ? 'Open the game to see your saved progress in this browser.'
+    : game.release ? 'Records stay in the game on your device.' : ''
   const links = actions(game).map(action => {
     const link = document.createElement('a')
     link.href = action.href
+    link.onclick = () => {
+      remember(game.slug)
+      dialog.onclose = () => {
+        dialog.onclose = null
+        showRecent()
+        if (button.closest('#history') || !button.isConnected) {
+          $('#history button')?.focus({ preventScroll: true })
+        }
+      }
+    }
     link.textContent = action.label
     link.insertAdjacentHTML('beforeend', icon('external'))
     return link
@@ -108,4 +122,28 @@ dialog.onclick = e => {
   if (e.target === dialog && (e.clientX < box.left || e.clientX > box.right ||
     e.clientY < box.top || e.clientY > box.bottom)) dialog.close()
 }
+function showRecent() {
+  const recent = recentGames()
+  $('#recent').hidden = recent.length === 0
+  $('#history').replaceChildren(...recent.map(game => {
+    const button = document.createElement('button')
+    button.type = 'button'
+    button.textContent = game.title
+    button.setAttribute('aria-haspopup', 'dialog')
+    button.onclick = () => openGame(game, button)
+    return button
+  }))
+}
+
+$('#clear').onclick = () => {
+  if (clearRecent()) {
+    showRecent()
+    $('#count').textContent = 'Recent history cleared.'
+    $('#filters [aria-pressed=true]').focus()
+  } else {
+    $('#count').textContent = 'Unable to clear history on this device.'
+  }
+}
+// Refresh on browser Back, including returns from the back-forward cache.
+window.addEventListener('pageshow', showRecent)
 select('All games')

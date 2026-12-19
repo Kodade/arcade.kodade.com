@@ -34,6 +34,11 @@
       <button id="pick" type="button" aria-label="Surprise me" title="Choose a random game from this selection" aria-haspopup="dialog"><span>Surprise me</span></button>
     </div>
     <p id="count" class="sr" role="status"></p>
+    <section id="recent" hidden aria-labelledby="recent-heading">
+      <h3 id="recent-heading">Recent on this device</h3>
+      <div id="history"></div>
+      <button type="button" id="clear">Clear history</button>
+    </section>
     <ul id="games"></ul>
   </main>
   <footer class="wrap">
@@ -48,6 +53,7 @@
       <div class="meta"></div>
       <h2 id="title"></h2>
       <p id="hook"></p>
+      <p id="records"></p>
       <div id="builds"></div>
       <a id="repo">View on GitHub</a>
     </div>

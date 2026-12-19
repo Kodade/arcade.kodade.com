@@ -163,3 +163,10 @@ dialog {overscroll-behavior:contain}
 #builds:not(:empty) + #repo {background:transparent;color:var(--mute);padding-inline:0;text-decoration:underline}
 #builds svg {flex-shrink:0}
 #builds {padding-top:10px}
+
+#recent:not([hidden]),#history {display:flex;align-items:center;flex-wrap:wrap;gap:4px 14px}
+#recent {margin-bottom:24px;border-bottom:1px solid var(--line);padding-bottom:14px}
+#recent h3 {font-size:.9rem;margin:0;color:var(--sand)}
+#recent button {min-height:44px;color:var(--gold);font-size:.9rem;text-decoration:underline;text-underline-offset:4px}
+#recent #clear {margin-left:auto;color:var(--mute)}
+#records:not(:empty) {margin-top:12px;color:var(--sand);font-size:.9rem;line-height:1.5}

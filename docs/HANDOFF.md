@@ -1,0 +1,18 @@
+# Ködade Arcade · orchestrator handoff
+
+Open this repository as its own project in T3 Code. Select Astra 6.3 in a fresh thread and paste the prompt below.
+
+```text
+Orchestrate Ködade Arcade in Kodade/arcade.kodade.com. Work only in this checkout.
+Read AGENTS.md, README.md, docs/PLAN.md and the current GitHub issues.
+Verify the branch and run scripts/accept.sh before editing. Install dependencies with npm ci first.
+Start with the first unfinished milestone. At handoff it is M1, Cabinet floor.
+
+Render eleven accessible illustrated cabinets from the catalog. Show browser, desktop and development labels and restore focus after closing details.
+
+Check all eleven entries, missing thumbnails, keyboard traversal and narrow screens. A missing build must never display a Play or Download action.
+
+Own integration and final verification. Keep independent worker changes in separate worktrees if delegating. Extend automated checks and inspect the result. Document controls, repeatable test steps, evidence and any unverified behavior. Review the full diff and include the test plan in the milestone PR. Follow the owner's merge workflow. Leave releases and deployments for explicit approval.
+```
+
+[Open issues](https://github.com/Kodade/arcade.kodade.com/issues) · [Build plan](PLAN.md) · [Acceptance script](../scripts/accept.sh)
